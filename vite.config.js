@@ -27,7 +27,7 @@ export default defineConfig({
 		// enabled, so project code (facades, schemas, services) is always
 		// imported explicitly.
 		nornsAutoImport({
-			components: ui.components
+			presets: [ui]
 		}),
 		tailwindcss(),
 		// SvelteKit 3 takes its config here (svelte.config.js is gone).
@@ -40,7 +40,7 @@ export default defineConfig({
 					...nornsPreprocess(),
 					nornsAutoImport({
 						componentDirs: ['src/lib/components', 'src/routes'],
-						components: ui.components
+						presets: [ui]
 					})
 				],
 				adapter: adapter()
