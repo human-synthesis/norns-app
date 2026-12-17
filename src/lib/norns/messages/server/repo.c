@@ -1,5 +1,6 @@
-// In-memory store. Replace with Drizzle / better-sqlite3 / D1 when you
-// need persistence — only `list` and `add` are called from outside.
+// In-memory store. When you need persistence, replace it with hand-written
+// SQL (D1, bun:sqlite) or `resource()`, not an ORM (see CLAUDE.md).
+// Only `list` and `add` are called from outside.
 
 export class MessagesRepo
 	items: { id: number; text: string; at: number }[] = []
